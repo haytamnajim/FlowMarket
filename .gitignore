@@ -43,3 +43,6 @@ next-env.d.ts
 # archives locales
 FlowMarket-backup.zip
 log.txt
+
+# données privées (JSON n8n avec secrets)
+/private/
