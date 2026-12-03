@@ -170,6 +170,27 @@ export default function QuickViewModal({ workflow, isOpen, onClose }: QuickViewM
             {/* Demo Video Front-End Player & Protected Backend Banner */}
             {/* Interactive n8n Canvas Architecture */}
             <div className="mb-8 space-y-4">
+              {workflow.image && !workflow.image.includes("/workflows/") && (
+                <div className="rounded-2xl border border-[#2a2a3a] overflow-hidden bg-[#07070c]">
+                  <div className="flex items-center justify-between px-4 py-2.5 bg-[#0d0d14] border-b border-[#2a2a3a]">
+                    <span className="text-xs font-semibold text-indigo-400 flex items-center gap-2">
+                      <Icon name="bolt" className="w-3.5 h-3.5" />
+                      <span>Aperçu du Workflow n8n</span>
+                    </span>
+                    <span className="text-[11px] text-gray-500 font-mono">
+                      {workflow.nodes} nœuds
+                    </span>
+                  </div>
+                  <div className="aspect-video relative bg-[#0a0a0f]">
+                    <img
+                      src={workflow.image}
+                      alt={workflow.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              )}
+
               <N8nInteractiveCanvas pipeline={workflow.pipeline} workflowTitle={workflow.title} />
 
               {/* Video Player */}

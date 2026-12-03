@@ -62,14 +62,22 @@ export default async function WorkflowDetailPage({ params }: Props) {
 
             {/* Hero card */}
             <div className="bg-[#111118] rounded-3xl border border-[#2a2a3a] overflow-hidden">
-              {/* Banner with Front-End Demo Video */}
+              {/* Banner with Workflow Screenshot or Front-End Demo Video */}
               <div className="aspect-video relative overflow-hidden bg-black border-b border-[#2a2a3a]">
-                <video
-                  src={workflow.demoVideo || "/videos/hero-workflow.mp4"}
-                  controls
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
+                {workflow.image && !workflow.image.includes("/workflows/") ? (
+                  <img
+                    src={workflow.image}
+                    alt={workflow.title}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <video
+                    src={workflow.demoVideo || "/videos/hero-workflow.mp4"}
+                    controls
+                    playsInline
+                    className="w-full h-full object-cover"
+                  />
+                )}
                 {workflow.featured && (
                   <span className="absolute top-4 left-4 bg-gradient-to-r from-indigo-500 to-amber-500 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 z-10 pointer-events-none shadow-lg">
                     <Icon name="star" className="w-3 h-3" />

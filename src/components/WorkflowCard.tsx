@@ -56,7 +56,7 @@ export default function WorkflowCard({
   isCopied = false,
 }: WorkflowCardProps) {
   const cc = complexityConfig[workflow.complexity as keyof typeof complexityConfig] || complexityConfig.Débutant;
-  const hasCover = workflow.image && !workflow.image.includes("/workflows/") && !workflow.image.endsWith(".png");
+  const hasCover = Boolean(workflow.image && !workflow.image.includes("/workflows/"));
   const { formatPrice } = useLanguage();
 
   // Spotlight mouse tracking
