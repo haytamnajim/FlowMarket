@@ -254,11 +254,11 @@ export default function WorkflowCard({
                     e.stopPropagation();
                     onCopyJson(workflow);
                   }}
-                  title="Copier le JSON n8n prêt à coller"
+                  title="Demander l'accès au JSON n8n"
                   className="px-2 py-1 rounded-lg bg-white/5 hover:bg-indigo-500/20 border border-white/10 hover:border-indigo-500/30 text-gray-300 hover:text-indigo-300 text-xs flex items-center gap-1 transition-all cursor-pointer"
                 >
-                  <Icon name={isCopied ? "check" : "copy"} className="w-3.5 h-3.5 text-indigo-400" />
-                  <span className="text-[11px] font-mono">{isCopied ? "Copié !" : "JSON"}</span>
+                  <Icon name={isCopied ? "check" : "lock"} className="w-3.5 h-3.5 text-indigo-400" />
+                  <span className="text-[11px] font-mono">Demander l'accès</span>
                 </button>
               )}
 

@@ -12,6 +12,7 @@ import Icon from "@/components/Icon";
 import { motion } from "framer-motion";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useLanguage } from "@/components/LanguageProvider";
+import { jsonAccessRequestHref } from "@/lib/jsonAccess";
 
 const ITEMS_PER_PAGE = 12;
 
@@ -75,11 +76,10 @@ export default function WorkflowsClient() {
   const { favorites, toggleFavorite } = useFavorites();
   const { t } = useLanguage();
 
+  // JSON copying is gated: no raw JSON in the client. Route to access request.
   const handleCopyJson = (workflow: Workflow) => {
-    if (!workflow.n8nJson) return;
-    navigator.clipboard.writeText(workflow.n8nJson);
-    setCopiedId(workflow.id);
-    setTimeout(() => setCopiedId(null), 2500);
+    const slug = workflow.slug || workflow.id;
+    window.location.href = jsonAccessRequestHref(slug);
   };
   
   // Initialize displayed workflows with first page based on initial state

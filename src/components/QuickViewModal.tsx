@@ -7,6 +7,7 @@ import { Workflow } from "@/data/workflows";
 import Icon from "./Icon";
 import N8nInteractiveCanvas from "./N8nInteractiveCanvas";
 import { useLanguage } from "./LanguageProvider";
+import { jsonAccessRequestHref } from "@/lib/jsonAccess";
 
 interface QuickViewModalProps {
   workflow: Workflow | null;
@@ -17,15 +18,7 @@ interface QuickViewModalProps {
 export default function QuickViewModal({ workflow, isOpen, onClose }: QuickViewModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
   const previousActiveElement = useRef<HTMLElement | null>(null);
-  const [copied, setCopied] = useState(false);
   const { formatPrice } = useLanguage();
-
-  const handleCopyJson = () => {
-    if (!workflow?.n8nJson) return;
-    navigator.clipboard.writeText(workflow.n8nJson);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
-  };
 
   // Handle focus trap and ESC key
   useEffect(() => {
@@ -274,16 +267,14 @@ export default function QuickViewModal({ workflow, isOpen, onClose }: QuickViewM
 
             {/* Actions */}
             <div className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-[#2a2a3a]">
-              {workflow.n8nJson && (
-                <button
-                  type="button"
-                  onClick={() => handleCopyJson()}
-                  className="px-5 py-3.5 bg-[#171725] hover:bg-[#1e1e30] border border-indigo-500/30 text-indigo-300 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg"
-                >
-                  <Icon name={copied ? "check" : "copy"} className="w-4 h-4 text-emerald-400" />
-                  <span>{copied ? "JSON copié dans le presse-papier !" : "Copier le JSON n8n"}</span>
-                </button>
-              )}
+              <Link
+                href={jsonAccessRequestHref(workflow.slug)}
+                onClick={onClose}
+                className="px-5 py-3.5 bg-[#171725] hover:bg-[#1e1e30] border border-indigo-500/30 text-indigo-300 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+              >
+                <Icon name="lock" className="w-4 h-4 text-emerald-400" />
+                <span>Demander l'accès au JSON n8n</span>
+              </Link>
               <Link
                 href={`/workflows/${workflow.slug}`}
                 className="btn-shine flex-1 justify-center px-6 py-3.5 bg-gradient-to-r from-indigo-500 to-amber-500 text-white rounded-xl font-semibold text-base hover:shadow-2xl hover:shadow-indigo-500/25 transition-all text-center flex items-center gap-2"

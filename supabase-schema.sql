@@ -272,3 +272,42 @@ INSERT INTO tags (name, slug) VALUES
 ('testing', 'testing'), ('seo', 'seo'), ('social-media', 'social-media'),
 ('content', 'content'), ('analytics', 'analytics'), ('reporting', 'reporting')
 ON CONFLICT (slug) DO NOTHING;
+-- ============================================
+-- JSON ACCESS GATING (sanitized n8n JSON)
+-- Run in Supabase SQL Editor. Raw private/n8n-json is NEVER served.
+-- ============================================
+
+CREATE TABLE IF NOT EXISTS public.json_access_requests (
+    id           UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    slug         TEXT,
+    workflow_id  TEXT,
+    name         TEXT,
+    email        TEXT NOT NULL,
+    company      TEXT,
+    reason       TEXT,
+    requested_by UUID,
+    status       TEXT NOT NULL DEFAULT 'pending', -- pending | approved | rejected
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    decided_at   TIMESTAMPTZ,
+    decided_by   UUID
+);
+
+CREATE TABLE IF NOT EXISTS public.json_access (
+    id         UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    user_id    UUID NOT NULL,           -- Supabase Auth user id
+    slug       TEXT NOT NULL,           -- workflow slug or '*' for all
+    status     TEXT NOT NULL DEFAULT 'approved', -- approved
+    granted_by UUID,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.json_access_requests ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.json_access ENABLE ROW LEVEL SECURITY;
+
+-- Requests are written server-side (service role). No direct client access.
+-- Approvals (json_access) are written server-side only (admin); no client access.
+-- After an admin approves a request, insert a row, e.g.:
+--   INSERT INTO public.json_access (user_id, slug, status)
+--   VALUES ('<auth user id>', '<workflow slug>', 'approved');
+-- The server route then serves SANITIZED JSON only. Requires:
+--   SUPABASE_SERVICE_ROLE_KEY (server-only) + Supabase Auth.
